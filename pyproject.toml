@@ -7,6 +7,58 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "grokcore.message"
+version = "5.1.dev0"
+description = "Grok messaging machinery"
+license = "ZPL-2.1"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Zope :: 3",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Topic :: Internet :: WWW/HTTP",
+]
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Grok Team",email = "grok-dev@zope.dev"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+dependencies = [
+    "grokcore.component >= 2.5",
+    "z3c.flashmessage",
+    "zope.component",
+]
+keywords = ["Grok", "Messages"]
+
+[project.optional-dependencies]
+test = [
+    "zope.publisher",
+    "zope.security",
+    "zope.session >= 5.1",
+    "zope.testrunner >= 6.4",
+]
+
+[project.urls]
+Source = "https://github.com/zopefoundation/grokcore.message"
+Issues = "https://github.com/zopefoundation/grokcore.message/issues"
+Changelog = "https://raw.githubusercontent.com/zopefoundation/grokcore.message/master/CHANGES.rst"
+
 [tool.coverage.run]
 branch = true
 source = ["grokcore.message"]
@@ -29,3 +81,11 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "parts/htmlcov"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "src/grokcore/message/README.rst", "CHANGES.rst"]}
+
+[tool.zest-releaser]
+create-wheel = false
+extra-message = ""
+upload-pypi = false
