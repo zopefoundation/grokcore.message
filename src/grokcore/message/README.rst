@@ -1,5 +1,5 @@
 grokcore.message
-*****************
+================
 
 This package provides integration of `z3c.flashmessage`_ for a grok
 setup. This means taking care of:
